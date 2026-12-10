@@ -11,11 +11,12 @@ tag_to_responses = {intent["tag"]: intent["responses"] for intent in data["inten
 LABEL_DESCRIPTIONS = {
     "greeting": "the user is saying hello or starting a conversation with words like hi, hello, hey, good morning, good evening",
     "password_reset": "the user forgot their password, cannot log in, cannot sign in, or wants to reset their password",
-    "shipping_status": "the user asks where their order is, how to track a package, or when delivery will arrive",
+    "shipping_status": "the user asks where their order is, did not receive their order, how to track a package, when delivery will arrive, or reports a missing delivery",
     "return_request": "the user wants to return an item, get a refund, or asks about the return policy",
     "product_issue": "the user reports that a product is broken, defective, damaged, or not working",
     "goodbye": "the user is ending the conversation with words like bye, goodbye, thanks, thank you, or that is all"
 }
+
 
 label_to_description = LABEL_DESCRIPTIONS
 candidate_labels = list(label_to_description.keys())
@@ -44,17 +45,15 @@ def respond(message):
     if not text:
         return "Please type a message."
 
-    # Fast path for very short, unambiguous messages
-    if text in {"hi", "hello", "hey", "good morning", "good evening", "hola"}:
+    if text in {"hi", "hello", "hey", "good morning", "good evening"}:
         return random.choice(tag_to_responses["greeting"])
     if text in {"bye", "goodbye", "thanks", "thank you", "that's all"}:
         return random.choice(tag_to_responses["goodbye"])
 
     intent, confidence = classify_intent(text)
-    if confidence < 0.45:
-        return "I'm not sure I understand. Could you rephrase that, or tell me if it's about a password, an order, a return, or a product issue?"
+    if confidence < 0.50:
+        return "I'm not sure I understand. I can help with passwords, orders and shipping, returns and refunds, or product issues. Could you rephrase?"
     return random.choice(tag_to_responses.get(intent, ["I'm not sure how to help with that."]))
-
 
 with gr.Blocks(title="Support Chatbot") as demo:
     gr.Markdown("# 🤖 Specialized Customer Support Chatbot")

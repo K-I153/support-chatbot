@@ -10,10 +10,10 @@
       "patterns": ["I forgot my password", "how do I reset my password", "cannot login", "password not working"],
       "responses": ["To reset your password, click 'Forgot Password' on the login page and follow the email instructions."]
     },
-    {
+        {
       "tag": "shipping_status",
-      "patterns": ["where is my order", "track my package", "shipping status", "when will it arrive"],
-      "responses": ["You can track your order by clicking the tracking link in your confirmation email."]
+      "patterns": ["where is my order", "track my package", "shipping status", "when will it arrive", "i didnt get my order", "i did not receive my order", "my order never arrived", "package not delivered", "missing delivery"],
+      "responses": ["You can track your order by clicking the tracking link in your confirmation email. If the tracking shows delivered but you did not receive it, please contact our support team with your order number.", "If your order has not arrived, check the tracking link in your confirmation email. If it is past the estimated delivery date, reply with your order number and we will investigate."]
     },
     {
       "tag": "return_request",
