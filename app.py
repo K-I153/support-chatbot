@@ -7,7 +7,17 @@ with open("intents.json", "r", encoding="utf-8") as f:
     data = json.load(f)
 
 tag_to_responses = {intent["tag"]: intent["responses"] for intent in data["intents"]}
-candidate_labels = list(tag_to_responses.keys())
+
+LABEL_DESCRIPTIONS = {
+    "greeting": "a greeting such as hello, hi, hey, or good morning",
+    "password_reset": "a request to reset a password, a login problem, or the user cannot sign in",
+    "shipping_status": "a question about where an order is, tracking a package, or delivery time",
+    "return_request": "a request to return an item, get a refund, or ask about the return policy",
+    "goodbye": "a farewell such as bye, thanks, thank you, or that is all"
+}
+
+label_to_description = LABEL_DESCRIPTIONS
+candidate_labels = list(label_to_description.keys())
 
 print("Loading model... (first run downloads ~250 MB)")
 classifier = pipeline(
@@ -16,17 +26,26 @@ classifier = pipeline(
 )
 print("Model loaded.")
 
+
 def classify_intent(text):
-    result = classifier(text, candidate_labels)
-    return result["labels"][0], result["scores"][0]
+    descriptions = list(label_to_description.values())
+    result = classifier(text, descriptions)
+    top_description = result["labels"][0]
+    top_score = result["scores"][0]
+    for tag, desc in label_to_description.items():
+        if desc == top_description:
+            return tag, top_score
+    return "greeting", top_score
+
 
 def respond(message):
     if not str(message).strip():
         return "Please type a message."
     intent, confidence = classify_intent(str(message))
-    if confidence < 0.3:
+    if confidence < 0.4:
         return "I'm not sure I understand. Could you rephrase that?"
     return random.choice(tag_to_responses.get(intent, ["I'm not sure how to help with that."]))
+
 
 with gr.Blocks(title="Support Chatbot") as demo:
     gr.Markdown("# 🤖 Specialized Customer Support Chatbot")
