@@ -26,6 +26,11 @@
       "responses": ["I'm sorry to hear that. Please describe the problem and your order number, and our team will help you resolve it.", "Sorry for the trouble. You can start a warranty claim from the Product Support page."]
     },
     {
+      "tag": "address_change",
+      "patterns": ["I want to change my address", "change the delivery address", "I moved recently", "update my shipping address", "can I change where my order is shipped", "the address on my order is wrong"],
+      "responses": ["You can update the shipping address from your account under Orders, as long as the order has not shipped yet. If it has already shipped, contact our support team with your order number.", "To change the delivery address, open your order in your account and click Edit Address. If the order is already in transit, reply with your order number and we will try to redirect it."]
+    },
+    {
       "tag": "goodbye",
       "patterns": ["bye", "thank you", "thanks", "that's all"],
       "responses": ["You're welcome! Have a great day.", "Goodbye! Feel free to reach out anytime."]
