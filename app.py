@@ -9,11 +9,11 @@ with open("intents.json", "r", encoding="utf-8") as f:
 tag_to_responses = {intent["tag"]: intent["responses"] for intent in data["intents"]}
 
 LABEL_DESCRIPTIONS = {
-    "greeting": "a greeting such as hello, hi, hey, or good morning",
-    "password_reset": "a request to reset a password, a login problem, or the user cannot sign in",
-    "shipping_status": "a question about where an order is, tracking a package, or delivery time",
-    "return_request": "a request to return an item, get a refund, or ask about the return policy",
-    "goodbye": "a farewell such as bye, thanks, thank you, or that is all"
+    "greeting": "the user is saying hello or starting a conversation with words like hi, hello, hey, good morning, good evening",
+    "password_reset": "the user forgot their password, cannot log in, cannot sign in, or wants to reset their password",
+    "shipping_status": "the user asks where their order is, how to track a package, or when delivery will arrive",
+    "return_request": "the user wants to return an item, get a refund, or asks about the return policy",
+    "goodbye": "the user is ending the conversation with words like bye, goodbye, thanks, thank you, or that is all"
 }
 
 label_to_description = LABEL_DESCRIPTIONS
@@ -39,9 +39,17 @@ def classify_intent(text):
 
 
 def respond(message):
-    if not str(message).strip():
+    text = str(message).strip().lower()
+    if not text:
         return "Please type a message."
-    intent, confidence = classify_intent(str(message))
+
+    # Fast path for very short, unambiguous messages
+    if text in {"hi", "hello", "hey", "good morning", "good evening", "hola"}:
+        return random.choice(tag_to_responses["greeting"])
+    if text in {"bye", "goodbye", "thanks", "thank you", "that's all"}:
+        return random.choice(tag_to_responses["goodbye"])
+
+    intent, confidence = classify_intent(text)
     if confidence < 0.4:
         return "I'm not sure I understand. Could you rephrase that?"
     return random.choice(tag_to_responses.get(intent, ["I'm not sure how to help with that."]))
