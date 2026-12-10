@@ -21,6 +21,11 @@
       "responses": ["Our return policy allows returns within 30 days. Please visit our Returns Center to generate a return label."]
     },
     {
+      "tag": "product_issue",
+      "patterns": ["my product is broken", "the item is defective", "it does not work", "I have a problem with my product", "the product arrived damaged", "it stopped working"],
+      "responses": ["I'm sorry to hear that. Please describe the problem and your order number, and our team will help you resolve it.", "Sorry for the trouble. You can start a warranty claim from the Product Support page."]
+    },
+    {
       "tag": "goodbye",
       "patterns": ["bye", "thank you", "thanks", "that's all"],
       "responses": ["You're welcome! Have a great day.", "Goodbye! Feel free to reach out anytime."]

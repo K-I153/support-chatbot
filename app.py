@@ -13,6 +13,7 @@ LABEL_DESCRIPTIONS = {
     "password_reset": "the user forgot their password, cannot log in, cannot sign in, or wants to reset their password",
     "shipping_status": "the user asks where their order is, how to track a package, or when delivery will arrive",
     "return_request": "the user wants to return an item, get a refund, or asks about the return policy",
+    "product_issue": "the user reports that a product is broken, defective, damaged, or not working",
     "goodbye": "the user is ending the conversation with words like bye, goodbye, thanks, thank you, or that is all"
 }
 
@@ -50,8 +51,8 @@ def respond(message):
         return random.choice(tag_to_responses["goodbye"])
 
     intent, confidence = classify_intent(text)
-    if confidence < 0.4:
-        return "I'm not sure I understand. Could you rephrase that?"
+    if confidence < 0.45:
+        return "I'm not sure I understand. Could you rephrase that, or tell me if it's about a password, an order, a return, or a product issue?"
     return random.choice(tag_to_responses.get(intent, ["I'm not sure how to help with that."]))
 
 
