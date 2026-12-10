@@ -1,0 +1,24 @@
+name: Run Chatbot Tests
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers gradio
+      - name: Check Python syntax
+        run: python -m py_compile app.py
+      - name: Validate intents.json
+        run: python -c "import json; data = json.load(open('intents.json')); print('JSON OK,', len(data['intents']), 'intents')"
+      - name: Test imports
+        run: |
+          python -c "import torch; print('Torch', torch.__version__)"
+          python -c "import transformers, gradio; print('Transformers and Gradio OK')"
