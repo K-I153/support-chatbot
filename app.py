@@ -21,9 +21,9 @@ def classify_intent(text):
     return result["labels"][0], result["scores"][0]
 
 def respond(message):
-    if not message.strip():
+    if not str(message).strip():
         return "Please type a message."
-    intent, confidence = classify_intent(message)
+    intent, confidence = classify_intent(str(message))
     if confidence < 0.3:
         return "I'm not sure I understand. Could you rephrase that?"
     return random.choice(tag_to_responses.get(intent, ["I'm not sure how to help with that."]))
@@ -38,7 +38,14 @@ with gr.Blocks(title="Support Chatbot") as demo:
         return "", history + [{"role": "user", "content": user_message}]
 
     def bot(history):
-        user_message = history[-1]["content"]
+        raw = history[-1]["content"]
+        if isinstance(raw, list):
+            user_message = " ".join(
+                part.get("text", "") if isinstance(part, dict) else str(part)
+                for part in raw
+            )
+        else:
+            user_message = str(raw)
         bot_response = respond(user_message)
         history.append({"role": "assistant", "content": bot_response})
         return history
