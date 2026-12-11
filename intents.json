@@ -2,38 +2,123 @@
   "intents": [
     {
       "tag": "greeting",
-      "patterns": ["hello", "hi", "hey", "good morning", "good evening"],
-      "responses": ["Hello! How can I help you today?", "Hi there! What can I assist you with?"]
-    },
-    {
-      "tag": "password_reset",
-      "patterns": ["I forgot my password", "how do I reset my password", "cannot login", "password not working"],
-      "responses": ["To reset your password, click 'Forgot Password' on the login page and follow the email instructions."]
-    },
-        {
-      "tag": "shipping_status",
-      "patterns": ["where is my order", "track my package", "shipping status", "when will it arrive", "i didnt get my order", "i did not receive my order", "my order never arrived", "package not delivered", "missing delivery"],
-      "responses": ["You can track your order by clicking the tracking link in your confirmation email. If the tracking shows delivered but you did not receive it, please contact our support team with your order number.", "If your order has not arrived, check the tracking link in your confirmation email. If it is past the estimated delivery date, reply with your order number and we will investigate."]
-    },
-    {
-      "tag": "return_request",
-      "patterns": ["I want to return this", "how to return an item", "refund request", "return policy"],
-      "responses": ["Our return policy allows returns within 30 days. Please visit our Returns Center to generate a return label."]
-    },
-    {
-      "tag": "product_issue",
-      "patterns": ["my product is broken", "the item is defective", "it does not work", "I have a problem with my product", "the product arrived damaged", "it stopped working"],
-      "responses": ["I'm sorry to hear that. Please describe the problem and your order number, and our team will help you resolve it.", "Sorry for the trouble. You can start a warranty claim from the Product Support page."]
-    },
-    {
-      "tag": "address_change",
-      "patterns": ["I want to change my address", "change the delivery address", "I moved recently", "update my shipping address", "can I change where my order is shipped", "the address on my order is wrong"],
-      "responses": ["You can update the shipping address from your account under Orders, as long as the order has not shipped yet. If it has already shipped, contact our support team with your order number.", "To change the delivery address, open your order in your account and click Edit Address. If the order is already in transit, reply with your order number and we will try to redirect it."]
+      "patterns": ["hello", "hi", "hey", "good morning", "bonjour", "salut", "bonsoir"],
+      "responses": {
+        "en": ["Hello! How can I help you today?", "Hi there! What can I assist you with?"],
+        "fr": ["Bonjour ! Comment puis-je vous aider aujourd'hui ?", "Salut ! Que puis-je faire pour vous ?"]
+      }
     },
     {
       "tag": "goodbye",
-      "patterns": ["bye", "thank you", "thanks", "that's all"],
-      "responses": ["You're welcome! Have a great day.", "Goodbye! Feel free to reach out anytime."]
+      "patterns": ["bye", "goodbye", "thanks", "thank you", "au revoir", "merci", "c'est tout"],
+      "responses": {
+        "en": ["You're welcome! Have a great day.", "Goodbye! Feel free to reach out anytime."],
+        "fr": ["Je vous en prie ! Bonne journée.", "Au revoir ! N'hésitez pas à revenir si besoin."]
+      }
+    },
+    {
+      "tag": "password_reset",
+      "patterns": ["password", "reset", "login", "sign in", "mot de passe", "réinitialiser", "connexion"],
+      "responses": {
+        "en": ["To reset your password, click 'Forgot Password' on the login page and follow the email instructions.", "You can reset your password from the account settings page. A reset link will be sent to your email."],
+        "fr": ["Pour réinitialiser votre mot de passe, cliquez sur « Mot de passe oublié » sur la page de connexion et suivez les instructions par e-mail.", "Vous pouvez réinitialiser votre mot de passe depuis la page des paramètres du compte. Un lien de réinitialisation sera envoyé à votre e-mail."]
+      }
+    },
+    {
+      "tag": "shipping_status",
+      "patterns": ["shipping", "order", "track", "delivery", "where is my order", "livraison", "commande", "suivi", "où est ma commande"],
+      "responses": {
+        "en": ["You can track your order by clicking the tracking link in your confirmation email. If it shows delivered but you did not receive it, please contact us with your order number.", "If your order has not arrived, check the tracking link in your confirmation email. If it is past the estimated delivery date, reply with your order number and we will investigate."],
+        "fr": ["Vous pouvez suivre votre commande via le lien de suivi dans votre e-mail de confirmation. Si le suivi indique « livré » mais que vous n'avez rien reçu, contactez-nous avec votre numéro de commande.", "Si votre commande n'est pas arrivée, consultez le lien de suivi dans votre e-mail de confirmation. Si la date de livraison estimée est dépassée, répondez avec votre numéro de commande et nous enquêterons."]
+      }
+    },
+    {
+      "tag": "return_request",
+      "patterns": ["return", "refund", "money back", "retour", "remboursement", "rendre"],
+      "responses": {
+        "en": ["Our return policy allows returns within 30 days. Please visit our Returns Center to generate a return label.", "To request a refund, go to your order history and click 'Return Item'. Refunds are processed within 5 business days after we receive the item."],
+        "fr": ["Notre politique de retour accepte les retours sous 30 jours. Veuillez visiter notre Centre de Retours pour générer une étiquette.", "Pour demander un remboursement, allez dans l'historique de vos commandes et cliquez sur « Retourner l'article ». Les remboursements sont traités sous 5 jours ouvrés après réception de l'article."]
+      }
+    },
+    {
+      "tag": "product_issue",
+      "patterns": ["broken", "defective", "damaged", "not working", "cassé", "défectueux", "endommagé", "ne fonctionne pas"],
+      "responses": {
+        "en": ["I'm sorry to hear that. Please describe the problem and your order number, and our team will help you resolve it.", "Sorry for the trouble. You can start a warranty claim from the Product Support page."],
+        "fr": ["Désolé de l'apprendre. Veuillez décrire le problème et votre numéro de commande, notre équipe vous aidera à le résoudre.", "Désolé pour ce désagrément. Vous pouvez initier une demande de garantie depuis la page Support Produit."]
+      }
+    },
+    {
+      "tag": "address_change",
+      "patterns": ["address", "change address", "moved", "adresse", "changer d'adresse", "déménagé"],
+      "responses": {
+        "en": ["You can update the shipping address from your account under Orders, as long as the order has not shipped yet. If it has already shipped, contact our support team with your order number.", "To change the delivery address, open your order in your account and click Edit Address. If the order is already in transit, reply with your order number and we will try to redirect it."],
+        "fr": ["Vous pouvez modifier l'adresse de livraison depuis votre compte dans la section Commandes, tant que la commande n'a pas été expédiée. Si elle a déjà été expédiée, contactez notre équipe avec votre numéro de commande.", "Pour changer l'adresse de livraison, ouvrez votre commande dans votre compte et cliquez sur Modifier l'adresse. Si la commande est déjà en transit, répondez avec votre numéro de commande et nous tenterons de la rediriger."]
+      }
+    },
+    {
+      "tag": "order_cancel",
+      "patterns": ["cancel", "cancel order", "annuler", "annulation"],
+      "responses": {
+        "en": ["You can cancel your order from your account if it has not shipped yet. Once shipped, please use the return process.", "To cancel an order, go to your order history and click 'Cancel Order'. If the button is not available, the order has already been processed."],
+        "fr": ["Vous pouvez annuler votre commande depuis votre compte si elle n'a pas encore été expédiée. Une fois expédiée, veuillez utiliser la procédure de retour.", "Pour annuler une commande, allez dans l'historique de vos commandes et cliquez sur « Annuler la commande ». Si le bouton n'est pas disponible, la commande a déjà été traitée."]
+      }
+    },
+    {
+      "tag": "payment_issue",
+      "patterns": ["payment", "card", "declined", "transaction", "paiement", "carte", "refusé", "transaction"],
+      "responses": {
+        "en": ["If your payment failed, please check your card details or try a different payment method. Your bank may have declined the transaction.", "For payment issues, make sure your card is not expired and that you have sufficient funds. You can also try PayPal as an alternative."],
+        "fr": ["Si votre paiement a échoué, vérifiez les informations de votre carte ou essayez un autre moyen de paiement. Votre banque a peut-être refusé la transaction.", "Pour les problèmes de paiement, assurez-vous que votre carte n'est pas expirée et que vous disposez de fonds suffisants. Vous pouvez aussi essayer PayPal comme alternative."]
+      }
+    },
+    {
+      "tag": "account_issue",
+      "patterns": ["account", "profile", "cannot access", "compte", "profil", "accès"],
+      "responses": {
+        "en": ["For account issues, please describe the problem and we will guide you. You can also try resetting your password.", "If you cannot access your account, try the password reset option first. If the problem persists, reply with the email associated with your account."],
+        "fr": ["Pour les problèmes de compte, décrivez le problème et nous vous guiderons. Vous pouvez aussi essayer de réinitialiser votre mot de passe.", "Si vous ne pouvez pas accéder à votre compte, essayez d'abord l'option de réinitialisation du mot de passe. Si le problème persiste, répondez avec l'e-mail associé à votre compte."]
+      }
+    },
+    {
+      "tag": "warranty_claim",
+      "patterns": ["warranty", "guarantee", "garantie", "réclamation"],
+      "responses": {
+        "en": ["Warranty claims can be started from the Product Support page. Please have your order number and a description of the defect ready.", "Most products come with a 1-year warranty. To file a claim, go to Product Support and select 'Warranty Claim'."],
+        "fr": ["Les demandes de garantie peuvent être initiées depuis la page Support Produit. Munissez-vous de votre numéro de commande et d'une description du défaut.", "La plupart des produits bénéficient d'une garantie d'un an. Pour déposer une réclamation, allez dans Support Produit et sélectionnez « Réclamation de garantie »."]
+      }
+    },
+    {
+      "tag": "invoice_request",
+      "patterns": ["invoice", "receipt", "bill", "facture", "reçu", "justificatif"],
+      "responses": {
+        "en": ["Your invoice is available in your account under Orders. You can download it as a PDF from there.", "To get an invoice, open your order in your account and click 'Download Invoice'. If you need a different format, contact us."],
+        "fr": ["Votre facture est disponible dans votre compte sous Commandes. Vous pouvez la télécharger au format PDF.", "Pour obtenir une facture, ouvrez votre commande dans votre compte et cliquez sur « Télécharger la facture ». Si vous avez besoin d'un autre format, contactez-nous."]
+      }
+    },
+    {
+      "tag": "delivery_delay",
+      "patterns": ["late", "delay", "not arrived", "retard", "en retard", "pas arrivé"],
+      "responses": {
+        "en": ["We apologize for the delay. Please check the tracking link for the latest update. If it has been more than 5 business days past the estimated date, contact us.", "Sorry for the wait. Delays can happen during peak seasons. Check the tracking link for the most recent status."],
+        "fr": ["Nous nous excusons pour le retard. Consultez le lien de suivi pour la dernière mise à jour. Si cela fait plus de 5 jours ouvrés après la date estimée, contactez-nous.", "Désolé pour l'attente. Des retards peuvent survenir en période de pointe. Consultez le lien de suivi pour le statut le plus récent."]
+      }
+    },
+    {
+      "tag": "promo_code",
+      "patterns": ["promo", "coupon", "discount", "code", "réduction", "code promo"],
+      "responses": {
+        "en": ["You can apply a promo code at checkout. If the code is not working, it may have expired or be restricted to certain items.", "To use a coupon, enter the code in the 'Promo Code' field at checkout and click Apply. Only one code can be used per order."],
+        "fr": ["Vous pouvez appliquer un code promo lors du paiement. Si le code ne fonctionne pas, il a peut-être expiré ou est limité à certains articles.", "Pour utiliser un coupon, saisissez le code dans le champ « Code promo » lors du paiement et cliquez sur Appliquer. Un seul code peut être utilisé par commande."]
+      }
+    },
+    {
+      "tag": "contact_human",
+      "patterns": ["human", "agent", "speak to someone", "support", "humain", "agent", "parler à quelqu'un"],
+      "responses": {
+        "en": ["I can connect you to a human agent. Please describe your issue and our team will follow up by email.", "To speak with a human, please leave your email and a summary of the issue. Our support team replies within 24 hours."],
+        "fr": ["Je peux vous mettre en relation avec un agent humain. Décrivez votre problème et notre équipe vous répondra par e-mail.", "Pour parler à un humain, laissez votre e-mail et un résumé du problème. Notre équipe répond sous 24 heures."]
+      }
     }
   ]
 }
